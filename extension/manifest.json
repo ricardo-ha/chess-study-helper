@@ -1,0 +1,15 @@
+{
+  "manifest_version": 3,
+  "name": "Evaluation bar",
+  "version": "1.0.1",
+  "description": "Advantage bar powered by your local Stockfish. No suggested moves.",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAuaRxk4Q3CJulCQU2JV84WWcos+yBYnGyjItrcp2xANXS79AZfj0iDb9vRNYYK0SFVWLTLZF7v2XtWuGXijaoObO7zI2Jlcffb/8yAtRyuSkL6KehWl2DBBcamyGRFlf6DVD+zcjHXadLlQDdov8PQaPPEzmL+5a4gu8cFHSbWF8fXx3XaUuDa/vEsOfaU3mFtz3r9dzkc8yI6OjaQRKLk5eufF3mqYS1Z2HGUDBDLkr0g9nhLzGWCgZbK3wdLQY1jnHElxfMfyY8KCHv2dRSdEafkPqG3hpjzcVL0UZ3eY3oSvFU6vNeKnuKo8iQV5qEb6C86HWw4/jW1lg4cn0sfwIDAQAB",
+  "minimum_chrome_version": "116",
+  "permissions": ["nativeMessaging", "storage"],
+  "background": { "service_worker": "background.js" },
+  "action": { "default_title": "Show or hide the bar" },
+  "content_scripts": [
+    { "matches": ["https://www.chess.com/*"], "js": ["page.js"], "world": "MAIN", "run_at": "document_idle" },
+    { "matches": ["https://www.chess.com/*"], "js": ["bar.js"], "run_at": "document_start" }
+  ]
+}
